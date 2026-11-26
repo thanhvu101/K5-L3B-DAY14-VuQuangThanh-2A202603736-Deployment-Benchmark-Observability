@@ -36,8 +36,8 @@ If any command fails, install the missing tool first.
 ### Step 1: Clone & Setup (2 minutes)
 
 ```bash
-# Navigate to the project
-cd K5-L3-Day14-Deployment-Agent-Benchmark-Observability
+# Navigate to the project (if not already inside it)
+cd K5-L3B-DAY14-VuQuangThanh-2A202603736-Deployment-Benchmark-Observability
 
 # Check structure
 ls
@@ -54,9 +54,7 @@ python app.py
 
 In another terminal:
 ```bash
-curl http://localhost:8000/ask -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"question": "Hello"}'
+curl -X POST "http://localhost:8000/ask?question=Hello"
 ```
 
 **Expected:** You get a response! 🎉
@@ -68,8 +66,8 @@ curl http://localhost:8000/ask -X POST \
 ```bash
 cd ../../02-docker/develop
 
-# Build image
-docker build -t my-agent .
+# Build image (using repo root as build context)
+docker build -t my-agent -f Dockerfile ../..
 
 # Run container
 docker run -p 8000:8000 my-agent
@@ -77,9 +75,7 @@ docker run -p 8000:8000 my-agent
 
 Test again:
 ```bash
-curl http://localhost:8000/ask -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"question": "What is Docker?"}'
+curl -X POST "http://localhost:8000/ask?question=What%20is%20Docker%3F"
 ```
 
 **Expected:** Same response, but now in a container! 🐳
@@ -89,7 +85,8 @@ curl http://localhost:8000/ask -X POST \
 ### Step 4: Deploy to Cloud (10 minutes)
 
 ```bash
-cd ../../03-cloud-deployment/railway
+# Return to the repository root (required for the Dockerfile build context)
+cd ../..
 
 # Install Railway CLI
 npm i -g @railway/cli
@@ -100,8 +97,8 @@ railway login
 # Initialize project
 railway init
 
-# Deploy!
-railway up
+# Deploy using the Python agent Dockerfile (avoids the root Go Dockerfile)
+railway up --dockerfile 02-docker/develop/Dockerfile
 
 # Get your URL
 railway domain
@@ -111,9 +108,7 @@ railway domain
 
 Test it:
 ```bash
-curl https://your-agent.railway.app/ask -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"question": "Am I on the cloud?"}'
+curl -X POST "https://your-agent.railway.app/ask?question=Am%20I%20on%20the%20cloud%3F"
 ```
 
 **Expected:** Response from the cloud! 🌐
@@ -121,7 +116,7 @@ curl https://your-agent.railway.app/ask -X POST \
 ### Step 5: Add Security (10 minutes)
 
 ```bash
-cd ../../04-api-gateway/develop
+cd 04-api-gateway/develop
 
 # Set API key
 export AGENT_API_KEY="my-secret-key"
@@ -218,7 +213,15 @@ lsof -ti:8000 | xargs kill -9
 **"Docker daemon not running"**
 ```bash
 # macOS: Open Docker Desktop app
-# Linux: sudo systemctl start docker
+# Linux:
+sudo systemctl start docker
+```
+
+**"permission denied while trying to connect to the docker API"**
+```bash
+# Linux: add your user to the docker group and apply it
+sudo usermod -aG docker $USER
+newgrp docker
 ```
 
 **"railway: command not found"**

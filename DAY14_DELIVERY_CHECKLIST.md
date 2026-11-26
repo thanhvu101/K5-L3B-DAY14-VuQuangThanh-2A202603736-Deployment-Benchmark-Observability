@@ -1,8 +1,8 @@
 #  Delivery Checklist — Day 14 Lab Submission
 
-> **Student Name:** _________________________  
-> **Student ID:** _________________________  
-> **Date:** _________________________
+> **Student Name:** Vũ Quang Thanh  
+> **Student ID:** 2A202603736
+> **Date:** 26/11/2026
 
 ---
 
@@ -90,16 +90,16 @@ your-repo/
 ```
 
 **Requirements:**
--  **`python check_production_ready.py` báo `PASS 12/12`** (chạy đầy đủ, có Docker) — dán phần "📋 Checklist Deliverable" của output vào `MISSION_ANSWERS.md`
--  All code runs without errors
--  Multi-stage Dockerfile (image < 500 MB)
--  API key authentication
--  Rate limiting (10 req/min)
--  Cost guard ($10/month)
--  Health + readiness checks
--  Graceful shutdown
--  Stateless design (Redis)
--  No hardcoded secrets
+- [x] **`python check_production_ready.py` báo `PASS 12/12`** (chạy đầy đủ, có Docker) — đã dán phần "📋 Checklist Deliverable" vào `MISSION_ANSWERS.md`
+- [x] All code runs without errors
+- [x] Multi-stage Dockerfile (image `238 MB` < `500 MB`)
+- [x] API key authentication
+- [x] Rate limiting (`RATE_LIMIT_PER_MINUTE` trên Redis)
+- [x] Cost guard (`DAILY_BUDGET_USD` / `MONTHLY_BUDGET_USD` trên Redis)
+- [x] Health + readiness checks (`/health`, `/ready`)
+- [x] Graceful shutdown (`SIGTERM`, `docker stop` `0.4s`)
+- [x] Stateless design (Redis)
+- [x] No hardcoded secrets
 
 ---
 
@@ -169,11 +169,11 @@ your-repo/
 ```
 
 **Requirements:**
--  Load test ở 4 mức concurrency, có p50/p95/p99 và đối chiếu SLO
--  Eval v1 vs v2, sửa knowledge base để v2 đạt 100% không regression
--  Dashboard Grafana có tải, 1 trace chậm + 1 trace lỗi trong Jaeger
--  Ít nhất 2 alert firing, ghi lại thời gian phát hiện
--  Số liệu trong report khớp với file JSON/CSV
+- [x] Load test ở 4 mức concurrency, có p50/p95/p99 và đối chiếu SLO
+- [x] Eval v1 vs v2, sửa knowledge base để v2 đạt 100% không regression
+- [ ] Dashboard Grafana có tải, 1 trace chậm + 1 trace lỗi trong Jaeger (chờ bạn chụp ảnh)
+- [ ] Ít nhất 2 alert firing, ghi lại thời gian phát hiện (chờ bạn chạy thí nghiệm & chụp ảnh)
+- [x] Số liệu trong report khớp với file JSON/CSV
 
 > **Cách tính điểm:** tổng thô 120 (40 + 60 + 20), quy đổi về thang 100.
 
@@ -182,17 +182,17 @@ your-repo/
 ##  Pre-Submission Checklist
 
 - [ ] Repository is public (or instructor has access)
-- [ ] `MISSION_ANSWERS.md` completed with all exercises
-- [ ] `DEPLOYMENT.md` has working public URL
-- [ ] All source code in `app/` directory
-- [ ] `README.md` has clear setup instructions
-- [ ] No `.env` file committed (only `.env.example`)
-- [ ] No hardcoded secrets in code
-- [ ] Public URL is accessible and working
-- [ ] Screenshots included in `screenshots/` folder
-- [ ] Repository has clear commit history
-- [ ] `python check_production_ready.py` → `PASS 12/12`
-- [ ] `BENCHMARK_REPORT.md` điền đủ, có `reports/`, `benchmark-results/` và screenshot Part 7
+- [x] `MISSION_ANSWERS.md` completed with all exercises
+- [x] `DEPLOYMENT.md` has working public URL (`https://agent-production-35940bf6.up.railway.app`)
+- [x] All source code in `06-lab-complete/app/` directory
+- [x] `README.md` has clear setup instructions
+- [x] No `.env` file committed (only `.env.example`)
+- [x] No hardcoded secrets in code
+- [x] Public URL is accessible and working (`/health` 200, `/ready` 200, `/ask` 401/200)
+- [ ] Screenshots included in `screenshots/` folder (7 ảnh — làm theo `VERIFY_AND_SCREENSHOT_COMMANDS.md`)
+- [ ] Repository has clear commit history (commit & push bản cuối)
+- [x] `python check_production_ready.py` → `PASS 12/12`
+- [x] `BENCHMARK_REPORT.md` điền đủ số liệu `reports/`, `benchmark-results/` (chờ bổ sung 4 ảnh Part 7 + thời gian alert firing)
 
 ---
 
